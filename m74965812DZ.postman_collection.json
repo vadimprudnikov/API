@@ -1,0 +1,266 @@
+{
+	"info": {
+		"_postman_id": "6c36545a-d604-453c-9e4a-d193bd751738",
+		"name": "m74965812DZ",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "47227072",
+		"_collection_link": "https://lfly45513-9144689.postman.co/workspace/Leo-Fly's-Workspace~23d22f82-e491-4b93-8882-5d2800691393/collection/47227072-6c36545a-d604-453c-9e4a-d193bd751738?action=share&source=collection_link&creator=47227072"
+	},
+	"item": [
+		{
+			"name": "Autorization_s1",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "username",
+							"value": "yura.torbunov+test1@gmail.com",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "test123",
+							"type": "text"
+						},
+						{
+							"key": "grant_type",
+							"value": "password",
+							"type": "text"
+						}
+					]
+				},
+				"url": "https://m74965812.megaplan.ru/api/v3/auth/access_token"
+			},
+			"response": []
+		},
+		{
+			"name": "Create a task",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer YTJlNDI1YTllMTQ4NWE0ZWFkMzQzYmVkNjk2ZTZjMDQ4MjMwNjQ2YjMwNTc0MGZiMDU5M2Q0OGRkNmQwZGQzZg",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"contentType\": \"Task\",\r\n    \"name\": \"Подготовить отчёт\",\r\n    \"deadline\": null,\r\n    \"parent\": null,\r\n    \"isUrgent\": false,\r\n    \"isTemplate\": false,\r\n    \"owner\": {\r\n        \"id\": \"1000004\",\r\n        \"contentType\": \"Employee\"\r\n    },\r\n    \"responsible\": {\r\n        \"id\": \"1000005\",\r\n        \"contentType\": \"Employee\"\r\n    },\r\n    \"contractor\": null,\r\n    \"attaches\": [],\r\n    \"Category130CustomFieldPrioritet\": \"П3 Низкий\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://m74965812.megaplan.ru/api/v3/task/"
+			},
+			"response": []
+		},
+		{
+			"name": "Update a tesk",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer M2Q5MjI4MzU0ZTY3N2ZmMTRjZTg3MjA0NTIwYmY0M2YxZDBjMGY3ZjRkZTA0ZmYwNmU4OWJlM2QxYTgzZmUxYg",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": \"1000089\",\r\n    \"contentType\": \"Task\",\r\n    \"attaches\": [],\r\n    \"statement\": \"<p>Выслать отчёт</p>\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://m74965812.megaplan.ru/api/v3/task"
+			},
+			"response": []
+		},
+		{
+			"name": "Autorization_s2",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "username",
+							"value": "yura.torbunov+test2@gmail.com",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "test123",
+							"type": "text"
+						},
+						{
+							"key": "grant_type",
+							"value": "password",
+							"type": "text"
+						}
+					]
+				},
+				"url": "https://m74965812.megaplan.ru/api/v3/auth/access_token"
+			},
+			"response": []
+		},
+		{
+			"name": "Accept a task",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer NDhiOTM1NTVlYTNlNDllY2Q2NjJkM2QwMWY2MTYzYTQyN2JjYWU1OGM2NjA5OTYwNzI1MzY0MTI3NTk0MjA0MQ",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"action\": \"act_accept_task\",\r\n    \"checkTodos\": false\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://m74965812.megaplan.ru/api/v3/task/1000089/doAction"
+			},
+			"response": []
+		},
+		{
+			"name": "Complete the task",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer NDhiOTM1NTVlYTNlNDllY2Q2NjJkM2QwMWY2MTYzYTQyN2JjYWU1OGM2NjA5OTYwNzI1MzY0MTI3NTk0MjA0MQ",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"action\": \"act_done\",\r\n    \"checkTodos\": true\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://m74965812.megaplan.ru/api/v3/task/1000089/doAction"
+			},
+			"response": []
+		},
+		{
+			"name": "Comment to task",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer NDhiOTM1NTVlYTNlNDllY2Q2NjJkM2QwMWY2MTYzYTQyN2JjYWU1OGM2NjA5OTYwNzI1MzY0MTI3NTk0MjA0MQ",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"contentType\": \"CommentCreateActionRequest\",\r\n    \"comment\": {\r\n        \"contentType\": \"Comment\",\r\n        \"content\": \"<p>Задача выполнена</p>\",\r\n        \"attaches\": [],\r\n        \"workTime\": null,\r\n        \"workDate\": {\r\n            \"contentType\": \"DateTime\",\r\n            \"value\": \"2025-11-26T15:17:55.925Z\"\r\n        },\r\n        \"completed\": 0,\r\n        \"owner\": {\r\n            \"id\": \"1000005\",\r\n            \"contentType\": \"Employee\"\r\n        },\r\n        \"subject\": {\r\n            \"id\": \"1000089\",\r\n            \"contentType\": \"Task\"\r\n        },\r\n        \"timeCreated\": {\r\n            \"contentType\": \"DateTime\",\r\n            \"value\": \"2025-11-26T16:02:37.101Z\"\r\n        }\r\n    },\r\n    \"transports\": [\r\n        {}\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://m74965812.megaplan.ru/api/v3/task/1000089/comments"
+			},
+			"response": []
+		},
+		{
+			"name": "Autorization_s1",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "username",
+							"value": "yura.torbunov+test1@gmail.com",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "test123",
+							"type": "text"
+						},
+						{
+							"key": "grant_type",
+							"value": "password",
+							"type": "text"
+						}
+					]
+				},
+				"url": "https://m74965812.megaplan.ru/api/v3/auth/access_token"
+			},
+			"response": []
+		},
+		{
+			"name": "Accept the completed task",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer YmIwOTY2OGUwNjc3MjIxMWQ5N2ZiYTkwOGUyMDYzNTg4ZDIxOTIyN2Y1YmNhZTY4MTAxZmUyNjJjZTExZTBkMQ",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"action\": \"act_accept_work\",\r\n    \"checkTodos\": true\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://m74965812.megaplan.ru/api/v3/task/1000089/doAction"
+			},
+			"response": []
+		},
+		{
+			"name": "Deleting task",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer YmIwOTY2OGUwNjc3MjIxMWQ5N2ZiYTkwOGUyMDYzNTg4ZDIxOTIyN2Y1YmNhZTY4MTAxZmUyNjJjZTExZTBkMQ",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "https://m74965812.megaplan.ru/api/v3/task"
+			},
+			"response": []
+		}
+	]
+}
